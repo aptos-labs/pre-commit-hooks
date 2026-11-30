@@ -9,6 +9,9 @@ on:  # cf. https://github.community/t/how-to-trigger-an-action-on-push-or-pull-r
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   check:
     name: Run check
