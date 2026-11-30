@@ -9,6 +9,9 @@ on:  # cf. https://github.community/t/how-to-trigger-an-action-on-push-or-pull-r
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   check:
     name: Run check
@@ -21,15 +24,17 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout code 🛎️
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
 
       - name: Set up Python ${{ matrix.python-version }} 🔧
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@3542bca2639a428e1796aaa6a2ffef0c0f575566 # v3
         with:
           python-version: ${{ matrix.python-version }}
 
       - name: Cache pip 🏗️
-        uses: actions/cache@v3
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3
         with:
           path: |
             ~/.cache/pip
